@@ -23,7 +23,7 @@
 .abre img{width:min(280px,60vw);justify-self:center;animation:float 6s ease-in-out infinite}
 
 .planos{max-width:1180px;margin:-80px auto 0;padding:0 clamp(14px,4vw,40px);position:relative;z-index:2}
-.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.grade{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;align-items:stretch;max-width:900px;margin:0 auto}
 .plano{position:relative;display:flex;flex-direction:column;background:#fffaf3;border-radius:28px;padding:32px 28px 26px;border:1px solid rgba(56,61,48,.08);box-shadow:0 24px 50px -34px rgba(56,61,48,.6);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .plano:hover{transform:translateY(-8px);box-shadow:0 34px 60px -30px rgba(56,61,48,.7)}
 .plano.rec{background:var(--olive);color:var(--cream);border-color:var(--olive);transform:translateY(-14px)}
@@ -69,7 +69,7 @@
 .tela-demo .btn{align-self:flex-start;margin-top:auto}
 
 .tab-wrap{overflow-x:auto;background:#fffaf3;border-radius:26px;border:1px solid rgba(56,61,48,.08);padding:10px}
-table.comp{width:100%;border-collapse:collapse;min-width:620px}
+table.comp{width:100%;border-collapse:collapse;min-width:480px}
 .comp th,.comp td{padding:14px 16px;text-align:center;border-bottom:1px solid rgba(56,61,48,.08);font-size:.95rem}
 .comp th{font:400 1.1rem var(--display);color:var(--olive)}
 .comp td:first-child,.comp th:first-child{text-align:left}
@@ -78,7 +78,7 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
 .sim{color:var(--terra);font-size:1.1rem}
 .nao{color:#c0b8a8}
 
-.custos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.custos{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .custo{background:#fffaf3;border-radius:22px;padding:24px;border:1px solid rgba(56,61,48,.08)}
 .custo h3{font-size:1.2rem;color:var(--olive);margin-bottom:8px}
 .custo p{color:#5a5a4e;font-weight:300;font-size:.95rem}
@@ -114,8 +114,8 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
   <div class="wrap">
     <div>
       <p class="eyebrow reveal">Propostas pra La Phenit</p>
-      <h1 class="reveal">Três opções de site pra <em>barbearia.</em></h1>
-      <p class="reveal">Da mais simples à mais completa. Todas já estão funcionando, dá pra abrir e testar cada uma.</p>
+      <h1 class="reveal">Duas opções de site pra <em>barbearia.</em></h1>
+      <p class="reveal">A vitrine ou o pacote completo com agenda e painel. As duas já estão funcionando, dá pra abrir e testar.</p>
     </div>
     <img src="assets/img/logo.png" alt="Logo da La Phenit">
   </div>
@@ -128,8 +128,8 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
       <h2>Vitrine</h2>
       <p class="desc">O site da barbearia, com o agendamento pelo WhatsApp.</p>
       <hr>
-      <div class="valor">R$ 1.200</div>
-      <p class="cond">ou 2× de R$ 600</p>
+      <div class="valor">R$ 649,90</div>
+      <p class="cond">ou 2× de R$ 324,95</p>
       <ul>
         <li>Visual com a cara da La Phenit</li>
         <li>Serviços e preços, cada um com botão pro WhatsApp</li>
@@ -143,19 +143,20 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
     <article class="plano rec reveal">
       <span class="marca-rec">A que eu indico</span>
       <span class="n">Opção 2</span>
-      <h2>Site + Agenda online</h2>
-      <p class="desc">O cliente marca sozinho, a qualquer hora, e o barbeiro vê tudo no painel.</p>
+      <h2>Vitrine + Agenda + Dashboard</h2>
+      <p class="desc">O cliente marca sozinho, a qualquer hora, e o barbeiro controla agenda, caixa e clientes num painel.</p>
       <hr>
-      <div class="valor">R$ 1.800</div>
-      <p class="cond">ou 3× de R$ 600</p>
+      <div class="valor">R$ 849,90</div>
+      <p class="cond">ou 2× de R$ 424,95</p>
       <ul>
-        <li class="base">Tudo da opção 1</li>
+        <li class="base">Tudo da vitrine</li>
         <li>Cliente escolhe serviço, dia e horário livre, 24 horas</li>
         <li>Nunca marca dois clientes no mesmo horário</li>
         <li>Cliente desmarca sozinho e o horário volta a ficar livre</li>
-        <li>Painel com a agenda do dia e da semana</li>
-        <li>Encaixe, remarcar, folga e almoço com um toque</li>
+        <li>Agenda do dia e da semana, com encaixe, remarcar, folga e almoço</li>
         <li>Lembrete pro cliente no WhatsApp com um toque</li>
+        <li>Caixa do dia, da semana e do mês, com ticket médio e faltas</li>
+        <li>Lista de clientes e botão pra chamar de volta quem sumiu</li>
         <li>Muda preço e horário sem precisar de mim</li>
       </ul>
       <div class="acoes">
@@ -163,25 +164,6 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
         <a class="btn btn-ghost" href="painel.html" target="_blank">Ver o painel (senha 1234)</a>
         <p class="prazo">Pronto em até 2 semanas</p>
       </div>
-    </article>
-
-    <article class="plano reveal">
-      <span class="n">Opção 3</span>
-      <h2>Agenda + Gestão</h2>
-      <p class="desc">A agenda com o controle do caixa e dos clientes da barbearia.</p>
-      <hr>
-      <div class="valor">R$ 2.400</div>
-      <p class="cond">ou 3× de R$ 800</p>
-      <ul>
-        <li class="base">Tudo da opção 2</li>
-        <li>Caixa do dia, da semana e do mês</li>
-        <li>Serviço que mais vende, ticket médio e faltas</li>
-        <li>Lista de clientes com visitas e quanto já gastou</li>
-        <li>Aviso de cliente sumido e botão pra chamar de volta</li>
-        <li>Agenda separada pra cada barbeiro</li>
-        <li>Sinal por Pix na hora de marcar, pra diminuir falta</li>
-      </ul>
-      <div class="acoes"><a class="btn btn-ghost dark" href="painel.html#caixa" target="_blank">Ver caixa e clientes</a><p class="prazo">Pronto em até 4 semanas</p></div>
     </article>
   </div>
 </section>
@@ -209,20 +191,8 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
   <h2 class="reveal">Lado a <em>lado</em></h2>
   <div class="tab-wrap reveal">
     <table class="comp">
-      <thead><tr><th>O que tem</th><th>Vitrine</th><th class="rec">Site + Agenda</th><th>Agenda + Gestão</th></tr></thead>
-      <tbody>
-        <tr><td>Site com a cara da La Phenit</td><td><span class="sim">●</span></td><td class="rec"><span class="sim">●</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Serviços, preços, fotos e mapa</td><td><span class="sim">●</span></td><td class="rec"><span class="sim">●</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Agendar pelo WhatsApp</td><td><span class="sim">●</span></td><td class="rec"><span class="sim">●</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Cliente agenda sozinho no site, 24h</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Painel do barbeiro com a agenda</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Folgas, encaixe e remarcar</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Caixa e relatórios</td><td><span class="nao">–</span></td><td class="rec"><span class="nao">–</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Clientes e chamar de volta</td><td><span class="nao">–</span></td><td class="rec"><span class="nao">–</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Agenda pra cada barbeiro</td><td><span class="nao">–</span></td><td class="rec"><span class="nao">–</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Sinal por Pix</td><td><span class="nao">–</span></td><td class="rec"><span class="nao">–</span></td><td><span class="sim">●</span></td></tr>
-        <tr><td>Valor</td><td>R$ 1.200</td><td class="rec">R$ 1.800</td><td>R$ 2.400</td></tr>
-      </tbody>
+      <thead><tr><th>O que tem</th><th>Vitrine</th><th class="rec">Vitrine + Agenda + Dashboard</th></tr></thead>
+      <tbody><tr><td>Site com a cara da La Phenit</td><td><span class="sim">●</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Serviços, preços, fotos e mapa</td><td><span class="sim">●</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Agendar pelo WhatsApp</td><td><span class="sim">●</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Cliente agenda sozinho no site, 24h</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Painel do barbeiro com a agenda</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Folgas, encaixe e remarcar</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Caixa e relatórios</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Clientes e chamar de volta</td><td><span class="nao">–</span></td><td class="rec"><span class="sim">●</span></td></tr><tr><td>Valor</td><td>R$ 649,90</td><td class="rec">R$ 849,90</td></tr></tbody>
     </table>
   </div>
 </section>
@@ -232,7 +202,6 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
   <p class="intro reveal">A hospedagem do site é gratuita, então não tem mensalidade obrigatória.</p>
   <div class="custos">
     <div class="custo reveal"><h3>Endereço próprio</h3><p>Opcional. Um laphenit.com.br custa R$ 40 por ano no Registro.br.</p></div>
-    <div class="custo reveal"><h3>Taxa do Pix</h3><p>Só na opção 3, se usar o sinal. Uma porcentagem pequena por pagamento, que muda conforme o banco.</p></div>
     <div class="custo reveal"><h3>Cuidado mensal</h3><p>Opcional, R$ 50 por mês, depois dos 2 meses de suporte. Eu faço as mudanças e cuido pra agenda nunca parar.</p></div>
   </div>
 </section>
@@ -245,7 +214,7 @@ table.comp{width:100%;border-collapse:collapse;min-width:620px}
     <li class="reveal"><span>3</span><b>Você aprova</b><p>Te mostro pronto e ajusto o que precisar.</p></li>
     <li class="reveal"><span>4</span><b>No ar</b><p>Você paga o resto e o site vai pro ar.</p></li>
   </ol>
-  <p class="intro reveal" style="margin-top:24px">Dá pra começar pela vitrine e passar pra agenda depois. O que você já pagou vira desconto.</p>
+  <p class="intro reveal" style="margin-top:24px">Dá pra começar pela vitrine e passar pro pacote completo depois, pagando só a diferença.</p>
 </section>
 
 <section class="fim">
