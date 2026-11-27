@@ -45,7 +45,11 @@ em,.italic{font-family:var(--serif);font-style:italic;font-weight:500}
 
 /* NAV */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px clamp(20px,6vw,90px);transition:padding .4s var(--ease),background .4s,box-shadow .4s}
-.nav.scrolled{padding:12px clamp(20px,6vw,90px);background:rgba(42,46,36,.92);backdrop-filter:blur(10px);box-shadow:0 8px 30px -15px rgba(0,0,0,.5)}
+.nav.scrolled{padding:12px clamp(20px,6vw,90px)}
+/* fundo do menu numa camada separada: o blur direto no .nav prende o menu do celular dentro da barra */
+.nav::before{content:"";position:absolute;inset:0;background:rgba(42,46,36,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 30px -15px rgba(0,0,0,.5);opacity:0;transition:opacity .4s;z-index:-1;pointer-events:none}
+.nav.scrolled::before{opacity:1}
+.nav.menu-aberto::before{opacity:0}
 .nav-logo img{height:52px;width:auto;transition:height .4s var(--ease)}
 .nav.scrolled .nav-logo img{height:40px}
 .nav-links{display:flex;align-items:center;gap:34px}
@@ -285,3 +289,11 @@ em,.italic{font-family:var(--serif);font-style:italic;font-weight:500}
   .reveal,.char{opacity:1;transform:none}
   .hero-photo{clip-path:none}
 }
+
+/* botão de voltar às propostas (prévia) */
+.volta-prop{position:fixed;left:18px;bottom:22px;z-index:80;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:100px;background:var(--olive-d);color:var(--cream);font:500 .88rem var(--sans);box-shadow:0 12px 30px -10px rgba(0,0,0,.55);border:1px solid rgba(210,174,132,.35);transition:transform .4s var(--ease),background .3s}
+.volta-prop:hover{transform:translateY(-3px);background:var(--terra)}
+.volta-prop span{color:var(--gold);font-size:1.1rem;line-height:1}
+.volta-prop:hover span{color:var(--cream)}
+body.menu-on .volta-prop,body.menu-on .wa-float{opacity:0;pointer-events:none}
+@media (max-width:560px){.volta-prop{padding:11px 15px;font-size:.82rem;left:14px;bottom:26px}}

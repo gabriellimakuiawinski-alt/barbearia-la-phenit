@@ -89,16 +89,16 @@ onScroll();
 // Menu mobile
 const burger = document.getElementById('burger');
 const links = document.getElementById('navLinks');
-burger.addEventListener('click', () => {
-  burger.classList.toggle('open');
-  links.classList.toggle('open');
-  document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
-});
-links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  burger.classList.remove('open');
-  links.classList.remove('open');
-  document.body.style.overflow = '';
-}));
+function menu(abrir) {
+  burger.classList.toggle('open', abrir);
+  links.classList.toggle('open', abrir);
+  nav.classList.toggle('menu-aberto', abrir);
+  document.body.classList.toggle('menu-on', abrir);
+  document.body.style.overflow = abrir ? 'hidden' : '';
+}
+burger.addEventListener('click', () => menu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
 
 // Brilho que segue o mouse nos cards
 document.querySelectorAll('.card').forEach(card => {
