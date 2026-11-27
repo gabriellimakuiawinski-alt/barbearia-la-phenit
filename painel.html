@@ -191,7 +191,7 @@ body{background:#efe2cf}
   </form>
 </div>
 
-<div class="aviso-topo">Prévia do painel. Abra a <a href="agendar.html" target="_blank">agenda do cliente</a> em outra aba, marque um horário e veja ele chegar aqui.</div>
+<div class="aviso-topo">Prévia do painel. Abra a <a href="completo.html#agendar" target="_blank">agenda do cliente</a> em outra aba, marque um horário e veja ele chegar aqui.</div>
 
 <header class="topo">
   <a href="index.html" class="voltar"><img src="assets/img/logo.png" alt="La Phenit"></a>
@@ -654,7 +654,7 @@ body{background:#efe2cf}
     $('cl-tab').innerHTML = '<thead><tr><th>Cliente</th><th>Visitas</th><th class="esc">Gastou</th><th>Última vez</th><th></th></tr></thead><tbody>' +
       (lista.length ? lista.map(function (c, i) {
         var sumido = c.dias !== null && c.dias >= 30 && !c.proxima;
-        var msg = 'Olá, ' + c.nome.split(' ')[0] + '! Sentimos sua falta aqui na La Phenit. Bora dar aquele trato no visual? Agende pelo link: ' + location.href.replace(/painel\.html.*$/, 'agendar.html');
+        var msg = 'Olá, ' + c.nome.split(' ')[0] + '! Sentimos sua falta aqui na La Phenit. Bora dar aquele trato no visual? Agende pelo link: ' + location.href.replace(/painel\.html.*$/, 'completo.html#agendar');
         return '<tr style="animation-delay:' + Math.min(i * 0.03, 0.4) + 's"><td><b style="font-weight:500;color:var(--olive)">' + esc(c.nome) + '</b><br><small style="color:#8a8a7c">' + U.telBonito(c.tel) + '</small></td>' +
           '<td>' + c.visitas + (c.faltas ? ' <small style="color:#a23b2a">(' + c.faltas + ' falta' + (c.faltas > 1 ? 's' : '') + ')</small>' : '') + '</td><td class="esc">' + U.reais(c.gasto) + '</td>' +
           '<td>' + (c.proxima ? '<small style="color:var(--terra)">marcado ' + U.deIso(c.proxima).getDate() + '/' + (U.deIso(c.proxima).getMonth() + 1) + '</small>' : (c.dias === null ? '—' : (c.dias === 0 ? 'hoje' : c.dias === 1 ? 'ontem' : 'há ' + c.dias + ' dias') + (sumido ? '<br><span class="sumido">sumido</span>' : ''))) + '</td>' +
@@ -671,7 +671,7 @@ body{background:#efe2cf}
     $('aj-abre').value = cfg.abre; $('aj-fecha').value = cfg.fecha;
     $('aj-dias').innerHTML = U.DIAS_C.map(function (n, i) { var on = cfg.dias.indexOf(i) >= 0; return '<label class="' + (on ? 'on' : '') + '"><input type="checkbox" value="' + i + '"' + (on ? ' checked' : '') + '>' + n + '</label>'; }).join('');
     $('aj-dias').querySelectorAll('input').forEach(function (c) { c.onchange = function () { c.parentNode.classList.toggle('on', c.checked); }; });
-    $('aj-link').textContent = location.href.replace(/painel\.html.*$/, 'agendar.html');
+    $('aj-link').textContent = location.href.replace(/painel\.html.*$/, 'completo.html#agendar');
   }
   $('aj-salvar-s').onclick = function () {
     var cfg = Agenda.ler().config;

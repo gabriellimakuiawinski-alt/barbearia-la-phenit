@@ -126,3 +126,4 @@
 }
 @media (max-width:420px){.servs{grid-template-columns:1fr}}
 .topo nav .ativo:hover{background:var(--gold);color:var(--olive-d)}
+button.btn{border:0;cursor:pointer;font-family:var(--sans)}

@@ -1,0 +1,33 @@
+
+/* ===== agendamento dentro do site ===== */
+.agenda-sec{background:var(--olive);color:var(--cream);overflow:hidden}
+.agenda-sec::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(184,112,63,.22),transparent 45%);pointer-events:none}
+.agenda-sec .section-head>p:not(.eyebrow){color:rgba(244,230,211,.7)}
+.ag-wrap{max-width:900px;margin:0 auto;position:relative;z-index:1;color:var(--ink)}
+.agenda-sec .bloco{animation:none}
+.conta{display:flex;align-items:center;gap:14px;background:rgba(244,230,211,.07);border:1px solid rgba(210,174,132,.22);border-radius:20px;padding:12px 12px 12px 14px;margin-bottom:18px;color:var(--cream);animation:sobe .6s var(--ease) both}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--olive-d);display:grid;place-items:center;font:400 1.2rem var(--display);flex:none}
+.c-txt{flex:1;min-width:0}
+.c-txt b{display:block;font:400 1.1rem var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-txt small{color:rgba(244,230,211,.6);font-size:.82rem}
+.c-abas{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.c-abas button{font:500 .86rem var(--sans);color:var(--cream);background:none;border:0;padding:9px 14px;border-radius:100px;cursor:pointer;transition:background .3s}
+.c-abas button:hover{background:rgba(210,174,132,.14)}
+.c-abas .ativo,.c-abas .ativo:hover{background:var(--gold);color:var(--olive-d)}
+.c-abas .sair{color:rgba(244,230,211,.55)}
+.login-cli{max-width:520px;margin:0 auto}
+.lg-abas{display:flex;background:var(--cream);border-radius:100px;padding:4px;margin-bottom:18px}
+.lg-abas button{flex:1;border:0;background:none;padding:10px;border-radius:100px;font:500 .92rem var(--sans);color:var(--olive);cursor:pointer;transition:all .3s}
+.lg-abas .ativo{background:var(--olive);color:var(--gold)}
+.lg-txt{color:#6b6b5e;font-weight:300;margin-bottom:16px;font-size:.95rem}
+.lg-acoes{display:flex;flex-wrap:wrap;gap:10px}
+.conf-linha{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.conf-linha div{background:var(--cream);border-radius:14px;padding:12px 14px}
+.conf-linha small{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
+.conf-linha b{font:400 1.1rem var(--display);color:var(--olive)}
+.agenda-sec .ok h2{color:var(--olive)}
+@media (max-width:720px){
+  .conta{flex-wrap:wrap}
+  .c-abas{width:100%;justify-content:space-between}
+  .conf-linha{grid-template-columns:1fr}
+}
